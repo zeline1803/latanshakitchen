@@ -1,0 +1,483 @@
+ :root {
+    --primary-maroon: #800000;
+    --cream-container: #FFF8F0;
+    --gradient-start: #800000;
+    --gradient-end: #ffcc00;
+    /* Menyimpan font utama dalam variabel agar mudah dikelola */
+    --main-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+        html {
+            scroll-behavior: auto !important;
+            /* Angka ini disesuaikan dengan tinggi navbar + wrapper agar tidak menutupi container */
+            scroll-padding-top: 130px; 
+        }
+
+        body, button, input, select, textarea, .nav-link, .btn, h1, h2, h3, h4, h5, h6 {
+    font-family: var(--main-font) !important;
+}
+
+        body {
+            /* Background Gradient Merah ke Kuning */
+            background-image: url('Logo/pattern2.PNG'), 
+                              linear-gradient(to bottom, var(--gradient-start), var(--gradient-end));
+            background-size: 300px; /* Ukuran pattern disesuaikan */
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* Styling Container agar berwarna Krem */
+        .custom-container {
+            background-color: var(--cream-container);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-wrapper {
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+            padding: 15px 20px; /* Jarak dari pinggir layar agar efek rounded terlihat */
+        }
+
+        
+
+        /* --- 1. STICKY HEADER --- */
+        .navbar {
+            background-color: white !important;
+            border-radius: 50px; /* Membuat sisi navbar menjadi oval/rounded sempurna */
+            border: 2px solid var(--primary-maroon) !important; /* Border di sekeliling navbar */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 10px 25px !important;
+        }
+
+        .nav-link {
+            color: #333 !important;
+            font-weight: 600;
+            margin: 0 10px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-maroon) !important;
+        }
+
+        .navbar-toggler {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+        .btn-company {
+            background-color: var(--primary-maroon);
+            color: white !important;
+            border-radius: 25px;
+            padding: 8px 25px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        /* --- 2. HERO BANNER --- */
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #2c2c2c;
+        }
+
+        /* Daftar Menu - Marun */
+.btn-main {
+    background-color: var(--primary-maroon) !important;
+    color: white !important;
+    padding: 12px 30px;
+    border-radius: 8px;
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-main:hover {
+    background-color: #600000 !important;
+    transform: scale(1.05);
+    color: white;
+}
+
+/* Hubungi Kami - Hitam */
+.btn-outline-dark {
+    border: 2px solid #000000 !important;
+    color: #000000 !important;
+    background-color: transparent !important;
+    transition: all 0.3s ease;
+    padding: 12px 30px;
+    border-radius: 8px;
+}
+
+.btn-outline-dark:hover {
+    background-color: #000000 !important; /* Menjadi hitam solid */
+    color: #ffffff !important; /* Teks menjadi putih */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transform: scale(1.05);
+}
+
+        /* --- 3. CAROUSEL --- */
+        .container-slider {
+            padding: 0; /* Menghapus padding agar slider penuh di container krem */
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        .carousel-item {
+            width: 100%;
+            height: 500px;
+            background-color: #333;
+            object-fit: cover; 
+            object-position: center;
+        }
+
+        .carousel-item img {
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- PRODUCT SECTION STYLING --- */
+
+        .product-image-wrapper {
+        width: 100%;
+        height: 100%;
+        display: flex;
+    }
+
+    .img-square {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 20px;
+        border: 3px solid var(--primary-maroon);
+    }
+
+    /* Styling Accordion */
+    .custom-accordion .accordion-item {
+        border: none;
+        border-bottom: 1px solid rgba(0,0,0,0.1);
+        background-color: transparent;
+    }
+
+    .custom-accordion .accordion-button {
+        background-color: transparent !important;
+        box-shadow: none !important;
+        font-weight: 700;
+        padding: 25px 60px 25px 10px; /* Ruang ekstra di kanan untuk panah */
+    }
+
+    /* Styling Panah Merah Presisi */
+    .custom-accordion .accordion-button::after {
+        display: none; /* Hapus panah default Bootstrap */
+    }
+
+    .custom-accordion .accordion-button::before {
+        content: "\F282"; /* Bootstrap Icon Panah Bawah */
+        font-family: "bootstrap-icons";
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%); /* Menempatkan tepat di tengah secara vertikal */
+        width: 35px;
+        height: 35px;
+        background-color: var(--primary-maroon);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.4s ease, background-color 0.3s ease;
+        font-size: 0.9rem;
+    }
+
+    /* Animasi Rotasi Panah Saat Diklik */
+    .custom-accordion .accordion-button:not(.collapsed)::before {
+        transform: translateY(-50%) rotate(180deg);
+    }
+
+    /* Animasi Muncul Detail Info (Atas ke Bawah) */
+    .animate-down {
+        animation: fadeInDown 0.5s ease forwards;
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-15px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .custom-accordion .accordion-body {
+        padding-top: 0;
+        padding-bottom: 25px;
+    }
+
+        /* --- 4. LINKTREE SECTION --- */
+        .link-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .link-button:hover {
+            border-color: var(--primary-maroon);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        footer {
+    background: #000000 !important; /* Hitam pekat */
+    color: white;
+    padding: 80px 0 40px;
+    margin: 0 !important;
+    width: 100% !important; /* Mengambil lebar penuh halaman */
+    clear: both;
+    position: relative;
+    left: 0;
+    right: 0;
+}
+
+    footer h5 {
+        font-size: 1.25rem;
+        letter-spacing: 1px;
+        margin-bottom: 25px;
+    }
+
+    footer .bi {
+        transition: 0.3s;
+        font-size: 1.5rem;
+        color: white; /* Pastikan warna ikon default putih */
+    }
+
+    footer .bi:hover {
+        color: var(--gradient-end);
+        transform: translateY(-5px);
+    }
+
+       /* --- PERBAIKAN PADA MAP CONTAINER --- */
+.map-container {
+    background-color: var(--cream-container);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    margin-bottom: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3em; /* Mengurangi gap sedikit agar lebih proporsional */
+    flex-wrap: wrap; /* PENTING: Agar konten turun ke bawah saat di HP */
+}
+
+.box {
+    flex: 1; /* Memberi ruang yang adil untuk teks */
+    
+}
+
+/* --- PERBAIKAN PADA IFRAME --- */
+iframe {
+    border-radius: 2em;
+    border: none;
+    width: 100%; /* Mengubah 500px menjadi 100% agar fleksibel */
+    max-width: 400px; /* Batas maksimal agar tidak terlalu lebar di desktop */
+    height: 400px;
+    opacity: 0.7;
+    transition: 0.3s ease-in-out;
+}
+
+iframe:hover{
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+/* GALLERY STYLING */
+        .gallery-nav .nav-btn {
+            width: 40px; height: 40px; border-radius: 8px;
+            border: 1px solid #ddd; background: white; cursor: pointer;
+        }
+        .gallery-nav .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+        .gallery-nav .nav-btn.active { background: var(--primary-maroon); color: white; border-color: var(--primary-maroon); }
+
+        .product-card { background: white; padding: 15px; border-radius: 15px; border: 1px solid #eee; height: 100%; transition: 0.3s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .img-wrapper { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 1/1; }
+        .img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .price-tag { position: absolute; bottom: 10px; left: 10px; background: rgba(255,255,255,0.9); padding: 4px 10px; border-radius: 6px; font-weight: bold; font-size: 0.8rem; }
+
+
+
+
+/* --- MEDIA QUERY UNTUK HP --- */
+@media (max-width: 768px) {
+    .navbar-brand {
+        display: flex !important;
+        align-items: center;
+        width: 70%; /* Beri ruang agar tidak menabrak toggle */
+    }
+    
+    .navbar-brand img {
+        width: 45px !important;
+        height: 45px !important;
+        margin-right: 10px;
+    }
+
+    .navbar-brand b {
+        font-size: 16px !important;
+    }
+
+    .navbar-toggler {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    /* 2. Menyelaraskan tombol Contact Us dengan menu di atasnya */
+    .navbar-collapse {
+        padding: 10px 15px 25px 15px; /* Memberi jarak bawah agar tidak mepet ke konten */
+        text-align: left;
+    }
+
+    .btn-company {
+        display: inline-block; /* Agar tidak melebar penuh dan selaras dengan teks menu */
+        margin-left: 0px; /* Menyesuaikan dengan margin-left nav-link (10px) */
+        margin-top: 10px;
+        padding: 10px 30px !important;
+        width: auto; /* Memastikan lebar tombol sesuai kontennya saja */
+    }
+
+    /* --- STYLING TOMBOL HUBUNGI KAMI --- */
+
+/* --- STYLING TOMBOL HUBUNGI KAMI (HITAM ELEGAN) --- */
+
+/* State Normal */
+.btn-outline-dark {
+    border: 2px solid #000000 !important;
+    color: #000000 !important;
+    background-color: transparent !important;
+    transition: all 0.3s ease;
+    font-weight: 600;
+
+}
+
+/* State Hover (Saat kursor di atas tombol) */
+.btn-outline-dark:hover {
+    background-color: #000000 !important; /* Menjadi hitam solid */
+    color: #ffffff !important; /* Teks menjadi putih */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transform: scale(1.05);
+}
+
+    /* 3. Memperbaiki Gambar Carousel agar memenuhi Full Frame */
+    .carousel-item {
+        height: 350px; /* Sesuaikan tinggi untuk tampilan mobile */
+    }
+
+    .carousel-item img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover; /* Memaksa gambar memenuhi kontainer tanpa merusak rasio */
+        object-position: center;
+    }
+
+    /* 2. Perbaikan Jarak Button Hero di HP */
+    .hero-section .btn {
+        width: 100%;       /* Tombol melebar penuh di HP agar rapi */
+        margin-bottom: 5px; /* MEMBERI JARAK AGAR TIDAK BERDEMPETAN */
+        margin-right: 0 !important;
+    }
+
+    .hero-title { 
+        font-size: 2.2rem; 
+        line-height: 1.2;
+    }
+
+    /* Agar tombol tidak berdempetan di HP */
+            .hero-btns { flex-direction: column; gap: 12px; }
+            .hero-btns .btn { width: 100%; margin: 0 !important; }
+            
+            .custom-container { padding: 20px; }
+            footer { padding: 60px 20px 30px; }
+
+            /* Menghilangkan padding khusus untuk container slider */
+    .custom-container.container-slider {
+            padding: 0 !important; /* Menghilangkan ruang kosong di pinggir */
+            overflow: hidden;      /* Memastikan gambar tidak keluar dari sudut bulat */
+        }
+
+    .btn-main {
+            background-color: var(--primary-maroon);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-main:hover {
+            background-color: #600000;
+            transform: scale(1.05);
+            color: white;
+        }
+
+    .map-container {
+        padding: 20px; /* Memperkecil padding di HP */
+        gap: 2em;
+        text-align: center; /* Teks menjadi rata tengah saat mode mobile */
+    }
+
+    h1, h2 {
+        font-size: 2em; /* Mengecilkan font h1 agar tidak kebesaran di HP */
+        font-weight: bold;
+    }
+
+    iframe {
+        height: 300px; /* Menyesuaikan tinggi maps di HP */
+    }
+    
+    iframe:hover {
+        transform: none; /* Menghilangkan efek scale di HP agar tidak error */
+    }
+
+    .hero-title { font-size: 2.2rem; }
+        .product-card { padding: 10px; }
+        .product-info h5 { font-size: 0.9rem; }
+        .price-tag { font-size: 0.7rem; }
+
+        footer {
+        padding: 50px 20px 30px;
+    }
+}
